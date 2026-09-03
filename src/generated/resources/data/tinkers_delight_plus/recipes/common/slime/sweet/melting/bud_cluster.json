@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:ore_melting",
+  "ingredient": {
+    "item": "tinkers_delight_plus:sweet_slime_crystal_cluster"
+  },
+  "rate": "gem",
+  "result": {
+    "amount": 1000,
+    "fluid": "tinkers_delight_plus:sweet_slime"
+  },
+  "temperature": 50,
+  "time": 77
+}

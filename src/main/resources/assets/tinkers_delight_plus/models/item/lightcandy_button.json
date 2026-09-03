@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "tinkers_delight_plus:block/wood/lightcandy/planks"
+  }
+}

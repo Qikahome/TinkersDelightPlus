@@ -1,0 +1,11 @@
+{
+    "render_type": "minecraft:cutout_mipped",
+    "parent": "block/grass_block",
+    "textures": {
+        "top":      "tconstruct:block/slime/dirt/grass_top",
+        "overlay":  "tconstruct:block/slime/dirt/grass_overlay",
+        "particle": "tinkers_delight_plus:block/slime/dirt/sweet",
+        "bottom":   "tinkers_delight_plus:block/slime/dirt/sweet",
+        "side":     "tinkers_delight_plus:block/slime/dirt/sweet_grass"
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_table",
+  "cooling_time": 51,
+  "fluid": {
+    "amount": 250,
+    "tag": "tinkers_delight_plus:sweet_slime"
+  },
+  "result": "tinkers_delight_plus:sweet_slime_ball"
+}

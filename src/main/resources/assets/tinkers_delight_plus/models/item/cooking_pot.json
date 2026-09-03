@@ -1,0 +1,112 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"loader": "tconstruct:material_block",
+	"render_type": "minecraft:cutout_mipped",
+	"texture_size": [32, 32],
+	"textures": {
+		"particle": "tinkers_delight_plus:item/cooking_pot/cooking_pot",
+		"base": "tinkers_delight_plus:item/cooking_pot/cooking_pot",
+		"handle": "tinkers_delight_plus:item/cooking_pot/cooking_pot"
+	},
+	"parts": ["handle","particle","base"],
+	"elements": [
+		{
+			"name": "pot",
+			"from": [2, 1, 2],
+			"to": [14, 10, 14],
+			"faces": {
+				"north": {"uv": [1, 3, 7, 7.5], "texture": "#particle"},
+				"east": {"uv": [1, 3, 7, 7.5], "texture": "#particle"},
+				"south": {"uv": [1, 3, 7, 7.5], "texture": "#particle"},
+				"west": {"uv": [1, 3, 7, 7.5], "texture": "#particle"},
+				"up": {"uv": [9, 1, 15, 7], "texture": "#particle"},
+				"down": {"uv": [1, 9, 7, 15], "texture": "#particle", "cullface": "down"}
+			}
+		},
+		{
+			"name": "inside",
+			"from": [13, 10, 13],
+			"to": [3, 1, 3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 2, 5]},
+			"faces": {
+				"north": {"uv": [1, 3, 7, 8], "rotation": 180, "texture": "#particle"},
+				"east": {"uv": [1, 3, 7, 8], "rotation": 180, "texture": "#particle"},
+				"south": {"uv": [1, 3, 7, 8], "rotation": 180, "texture": "#particle"},
+				"west": {"uv": [1, 3, 7, 8], "rotation": 180, "texture": "#particle"},
+				"down": {"uv": [9.5, 1.5, 14.5, 6.5], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "east_handle",
+			"from": [14, 7, 5],
+			"to": [16, 9, 11],
+			"faces": {
+				"north": {"uv": [5.5, 7, 6.5, 8], "texture": "#particle"},
+				"east": {"uv": [2.5, 7, 5.5, 8], "texture": "#particle", "cullface": "east"},
+				"south": {"uv": [1.5, 7, 2.5, 8], "texture": "#particle"},
+				"up": {"uv": [2.5, 7, 5.5, 8], "rotation": 90, "texture": "#particle"},
+				"down": {"uv": [2.5, 7, 5.5, 8], "rotation": 90, "texture": "#particle"}
+			}
+		},
+		{
+			"name": "west_handle",
+			"from": [0, 7, 5],
+			"to": [2, 9, 11],
+			"faces": {
+				"north": {"uv": [1.5, 7, 2.5, 8], "texture": "#particle"},
+				"south": {"uv": [5.5, 7, 6.5, 8], "texture": "#particle"},
+				"west": {"uv": [2.5, 7, 5.5, 8], "texture": "#particle", "cullface": "west"},
+				"up": {"uv": [2.5, 7, 5.5, 8], "rotation": 270, "texture": "#particle"},
+				"down": {"uv": [2.5, 7, 5.5, 8], "rotation": 270, "texture": "#particle"}
+			}
+		},
+		{
+			"name": "base",
+			"from": [2, 0, 2],
+			"to": [14, 1, 14],
+			"faces": {
+				"north": {"uv": [1, 7.5, 7, 8], "texture": "#base"},
+				"east": {"uv": [1, 7.5, 7, 8], "texture": "#base"},
+				"south": {"uv": [1, 7.5, 7, 8], "texture": "#base"},
+				"west": {"uv": [1, 7.5, 7, 8], "texture": "#base"},
+				"up": {"uv": [9, 9, 15, 15], "texture": "#base"},
+				"down": {"uv": [9, 9, 15, 15], "texture": "#base"}
+			}
+		},
+		{
+			"name": "east_handle",
+			"from": [14, 6.95, 6],
+			"to": [16.05, 9.05, 10],
+			"faces": {
+				"east": {"uv": [3, 7, 5, 8], "texture": "#handle", "cullface": "east"},
+				"up": {"uv": [3, 7, 5, 8], "rotation": 90, "texture": "#handle"},
+				"down": {"uv": [3, 7, 5, 8], "rotation": 90, "texture": "#handle"}
+			}
+		},
+		{
+			"name": "west_handle",
+			"from": [-0.05, 6.95, 6],
+			"to": [2, 9.05, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 16]},
+			"faces": {
+				"west": {"uv": [3, 7, 5, 8], "texture": "#handle", "cullface": "east"},
+				"up": {"uv": [3, 7, 5, 8], "rotation": 270, "texture": "#handle"},
+				"down": {"uv": [3, 7, 5, 8], "rotation": 270, "texture": "#handle"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "cooking_pot",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		},
+		4,
+		5,
+		6
+	]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_ender_cake"
+    }
+  ],
+  "result": {
+    "item": "tconstruct:ender_cake"
+  }
+}

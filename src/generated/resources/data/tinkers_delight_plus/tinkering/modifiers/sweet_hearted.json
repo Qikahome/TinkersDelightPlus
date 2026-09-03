@@ -1,0 +1,33 @@
+{
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:protection",
+      "attacker": {
+        "type": "mantle:tag",
+        "tag": "tinkers_delight_plus:debuffing"
+      },
+      "damage_source": "mantle:can_protect",
+      "each_level": 0.05
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 0.05,
+      "percent": true,
+      "target": {
+        "type": "mantle:tag",
+        "tag": "tinkers_delight_plus:debuffing"
+      }
+    },
+    {
+      "type": "tconstruct:conditional_power",
+      "each_level": 0.05,
+      "percent": true,
+      "target": {
+        "type": "mantle:tag",
+        "tag": "tinkers_delight_plus:debuffing"
+      }
+    }
+  ],
+  "tooltip_display": "always"
+}

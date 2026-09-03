@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "tinkers_delight_plus:slime_balls",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:sweet_slime"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "tinkers_delight_plus:sweet_slime_ball"
+  }
+}

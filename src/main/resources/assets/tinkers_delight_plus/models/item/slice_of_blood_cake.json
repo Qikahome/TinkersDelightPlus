@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinkers_delight_plus:item/slice_of_blood_cake"
+  }
+}

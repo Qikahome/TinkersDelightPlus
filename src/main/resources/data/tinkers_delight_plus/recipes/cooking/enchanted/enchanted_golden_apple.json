@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "tinkers_delight:awakened_ancient_yeast"
+    },
+    [
+      { "item": "minecraft:horn_coral" },
+      { "item": "minecraft:horn_coral_block" },
+      { "item": "minecraft:horn_coral_fan" }
+    ],
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "minecraft:enchanted_golden_apple"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

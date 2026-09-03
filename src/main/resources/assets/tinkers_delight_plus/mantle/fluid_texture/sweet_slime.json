@@ -1,0 +1,11 @@
+{
+  "color": "FFFFFFFF",
+  "flowing": "tinkers_delight_plus:fluid/slime/sweet_slime/flowing",
+  "fog": {
+    "calculate_color": true,
+    "end": 24.0,
+    "shape": "sphere",
+    "start": -8.0
+  },
+  "still": "tinkers_delight_plus:fluid/slime/sweet_slime/still"
+}

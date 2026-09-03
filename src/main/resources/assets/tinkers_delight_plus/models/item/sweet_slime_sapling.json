@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "tinkers_delight_plus:block/slime/sapling/sweet"
+    }
+}

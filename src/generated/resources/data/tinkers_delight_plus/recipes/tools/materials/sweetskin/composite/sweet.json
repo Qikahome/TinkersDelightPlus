@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 250,
+    "tag": "tinkers_delight_plus:sweet_slime"
+  },
+  "input": "tconstruct:leather",
+  "output": "tinkers_delight_plus:sweetskin",
+  "temperature": 50
+}

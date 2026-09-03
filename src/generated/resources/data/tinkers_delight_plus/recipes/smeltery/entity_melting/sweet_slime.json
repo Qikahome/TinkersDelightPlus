@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:entity_melting",
+  "damage": 2,
+  "entity": {
+    "type": "tinkers_delight_plus:sweet_slime"
+  },
+  "result": {
+    "amount": 25,
+    "fluid": "tinkers_delight_plus:sweet_slime"
+  }
+}

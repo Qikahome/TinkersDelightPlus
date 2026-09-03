@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/log/wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/log/wood"
+    },
+    "axis=z": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/log/wood",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "tinkers_delight_plus:block/wood/lightcandy/stripped_log_top",
+    "side": "tinkers_delight_plus:block/wood/lightcandy/stripped_log"
+  }
+}

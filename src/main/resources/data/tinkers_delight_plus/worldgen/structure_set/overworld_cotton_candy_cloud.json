@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "frequency": 0.5,
+    "salt": 2819002,
+    "separation": 4,
+    "spacing": 35
+  },
+  "structures": [
+    {
+      "structure": "tinkers_delight_plus:cotton_candy_cloud",
+      "weight": 5
+    }
+  ]
+}

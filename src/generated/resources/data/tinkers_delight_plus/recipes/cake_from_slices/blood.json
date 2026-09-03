@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    }
+  ],
+  "result": {
+    "item": "tconstruct:blood_cake"
+  }
+}

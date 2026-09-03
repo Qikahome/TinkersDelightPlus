@@ -1,0 +1,57 @@
+{
+  "type": "tinkers_delight_plus:island",
+  "biomes": "#tinkers_delight_plus:islands/sweet",
+  "grasses": [
+    {
+      "data": "tinkers_delight_plus:sweet_slime_tall_grass",
+      "weight": 7
+    },
+    {
+      "data": "tinkers_delight_plus:sweet_slime_fern",
+      "weight": 1
+    },
+    {
+      "data": "tinkers_delight_plus:sweet_melon",
+      "weight": 1
+    }
+  ],
+  "placement": "sea",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "tinkers_delight_plus:sweet_slime",
+          "maxCount": 4,
+          "minCount": 3,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "step": "surface_structures",
+  "templates": [
+    {
+      "data": "tinkers_delight_plus:islands/sweet/0x1x0",
+      "weight": 1
+    },
+    {
+      "data": "tinkers_delight_plus:islands/sweet/2x2x4",
+      "weight": 1
+    },
+    {
+      "data": "tinkers_delight_plus:islands/sweet/8x1x11",
+      "weight": 1
+    },
+    {
+      "data": "tinkers_delight_plus:islands/sweet/11x1x11",
+      "weight": 1
+    }
+  ],
+  "trees": [
+    {
+      "data": "tinkers_delight_plus:sweet_slime_tree",
+      "weight": 1
+    }
+  ]
+}

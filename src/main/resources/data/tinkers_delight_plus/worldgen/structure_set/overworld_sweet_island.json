@@ -1,0 +1,19 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "frequency": 0.25,
+    "salt": 2819001,
+    "separation": 9,
+    "spacing": 30
+  },
+  "structures": [
+    {
+      "structure": "tinkers_delight_plus:sweet_slime_island",
+      "weight": 1
+    },
+    {
+      "structure": "tinkers_delight_plus:honey_slime_island",
+      "weight": 1
+    }
+  ]
+}

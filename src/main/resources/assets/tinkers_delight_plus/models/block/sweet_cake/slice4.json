@@ -1,0 +1,10 @@
+{
+  "parent": "block/cake_slice4",
+  "textures": {
+    "particle": "tinkers_delight_plus:block/sweet_cake_side",
+    "bottom":   "tinkers_delight_plus:block/sweet_cake_bottom",
+    "top":      "tinkers_delight_plus:block/sweet_cake_top",
+    "side":     "tinkers_delight_plus:block/sweet_cake_side",
+    "inside":   "tinkers_delight_plus:block/sweet_cake_inner"
+  }
+}

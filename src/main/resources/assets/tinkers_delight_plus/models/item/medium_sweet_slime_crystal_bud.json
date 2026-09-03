@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/base/geode/medium_bud",
+  "textures": {
+    "layer0": "tinkers_delight_plus:block/geode/sweet/medium_bud"
+  }
+}

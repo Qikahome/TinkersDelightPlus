@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:severing",
+  "entity": {
+    "type": "tinkers_delight_plus:sweet_slime"
+  },
+  "result": "tinkers_delight_plus:sweet_slime_ball"
+}

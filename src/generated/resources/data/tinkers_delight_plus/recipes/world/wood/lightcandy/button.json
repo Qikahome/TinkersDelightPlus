@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:lightcandy_planks"
+    }
+  ],
+  "result": {
+    "item": "tinkers_delight_plus:lightcandy_button"
+  }
+}

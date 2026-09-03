@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:entity_melting",
+  "damage": 2,
+  "entity": {
+    "type": "tinkers_delight_plus:honey_slime"
+  },
+  "result": {
+    "amount": 25,
+    "tag": "forge:honey"
+  }
+}

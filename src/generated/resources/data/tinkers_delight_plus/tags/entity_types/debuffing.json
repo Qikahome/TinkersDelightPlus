@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:cave_spider",
+    "minecraft:stray",
+    "minecraft:witch",
+    "minecraft:wither",
+    "minecraft:wither_skeleton",
+    "minecraft:elder_guardian",
+    "minecraft:bee",
+    "minecraft:shulker",
+    "minecraft:pufferfish",
+    "minecraft:husk",
+    "minecraft:warden",
+    "tconstruct:ender_slime",
+    "tinkers_delight_plus:sweet_slime"
+  ]
+}

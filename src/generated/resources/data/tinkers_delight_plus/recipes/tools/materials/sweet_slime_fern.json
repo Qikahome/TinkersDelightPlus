@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "tinkers_delight_plus:sweet_slime_fern"
+  },
+  "material": "tinkers_delight_plus:sweet_slime_fern",
+  "needed": 1,
+  "value": 1
+}

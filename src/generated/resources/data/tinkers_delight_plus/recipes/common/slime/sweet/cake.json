@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "tinkers_delight_plus:sweet_slime_bucket"
+    },
+    "c": {
+      "item": "tinkers_delight_plus:light_candy"
+    },
+    "e": {
+      "item": "minecraft:egg"
+    },
+    "g": {
+      "item": "tinkers_delight_plus:sweet_slime_tall_grass"
+    }
+  },
+  "pattern": [
+    "bbb",
+    "cec",
+    "ggg"
+  ],
+  "result": {
+    "item": "tinkers_delight_plus:sweet_cake"
+  },
+  "show_notification": true
+}

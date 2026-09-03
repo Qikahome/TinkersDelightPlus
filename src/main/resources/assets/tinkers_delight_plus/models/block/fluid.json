@@ -1,0 +1,6 @@
+{
+  "__comment": "Dummy model to silence missing model warnings, actual fluid rendering is handled by fluid type textures",
+  "textures": {
+    "particle": "tinkers_delight_plus:fluid/slime/sweet_slime/still"
+  }
+}

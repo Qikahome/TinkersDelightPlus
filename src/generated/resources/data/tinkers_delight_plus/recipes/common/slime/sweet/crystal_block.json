@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "tinkers_delight_plus:sweet_slime_crystal"
+    }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "item": "tinkers_delight_plus:sweet_slime_crystal_block"
+  },
+  "show_notification": true
+}

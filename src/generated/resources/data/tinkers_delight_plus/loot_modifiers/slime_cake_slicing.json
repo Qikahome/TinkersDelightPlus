@@ -1,0 +1,11 @@
+{
+  "type": "tinkers_delight_plus:slime_cake_slicing",
+  "conditions": [
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "tag": "farmersdelight:tools/knives"
+      }
+    }
+  ]
+}

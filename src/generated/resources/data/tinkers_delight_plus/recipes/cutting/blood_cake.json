@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "tconstruct:blood_cake"
+    }
+  ],
+  "result": [
+    {
+      "count": 7,
+      "item": "tinkers_delight_plus:slice_of_blood_cake"
+    }
+  ],
+  "tool": {
+    "tag": "farmersdelight:tools/knives"
+  }
+}

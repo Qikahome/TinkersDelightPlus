@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "snowy=false": {
+            "model": "tinkers_delight_plus:block/slime/dirt/ender/sweet_grass"
+        },
+        "snowy=true": {
+            "model": "tconstruct:block/slime/dirt/ender/snowy_grass"
+        }
+    }
+}

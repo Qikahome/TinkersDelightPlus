@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:sweet_cake"
+    }
+  ],
+  "result": [
+    {
+      "count": 7,
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    }
+  ],
+  "tool": {
+    "tag": "farmersdelight:tools/knives"
+  }
+}

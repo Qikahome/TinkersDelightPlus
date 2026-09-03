@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "group": "tinkers_delight_plus:slime_balls",
+  "ingredient": {
+    "item": "tinkers_delight_plus:sweet_slime_crystal"
+  },
+  "result": "tinkers_delight_plus:sweet_slime_ball"
+}

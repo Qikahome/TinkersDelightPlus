@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "tinkers_delight_plus:block/wood/lightcandy/planks",
+    "side": "tinkers_delight_plus:block/wood/lightcandy/planks",
+    "top": "tinkers_delight_plus:block/wood/lightcandy/planks"
+  }
+}

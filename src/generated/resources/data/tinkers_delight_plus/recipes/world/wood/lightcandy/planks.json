@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "tinkers_delight_plus:lightcandy_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "tinkers_delight_plus:lightcandy_planks"
+  }
+}

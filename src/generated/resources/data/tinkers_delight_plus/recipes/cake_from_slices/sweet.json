@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    },
+    {
+      "item": "tinkers_delight_plus:slice_of_sweet_cake"
+    }
+  ],
+  "result": {
+    "item": "tinkers_delight_plus:sweet_cake"
+  }
+}

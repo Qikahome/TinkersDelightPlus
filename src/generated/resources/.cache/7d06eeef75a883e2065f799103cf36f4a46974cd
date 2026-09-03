@@ -1,0 +1,4 @@
+// 1.20.1	2026-09-04T02:55:48.5715687	Tags for minecraft:entity_type mod id tinkers_delight_plus
+9b2344361dda4adf3041956494a0c0533e704303 data/forge/tags/entity_types/slimes.json
+9b2344361dda4adf3041956494a0c0533e704303 data/minecraft/tags/entity_types/frog_food.json
+d53c61f4017be77bc34bb9b2264004db8c2a0d42 data/tinkers_delight_plus/tags/entity_types/debuffing.json

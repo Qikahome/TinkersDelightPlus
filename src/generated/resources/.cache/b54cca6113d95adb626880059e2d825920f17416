@@ -1,0 +1,23 @@
+// 1.20.1	2026-09-04T01:21:50.3876884	Tags for minecraft:item mod id tinkers_delight_plus
+fd80bc10bd7be20b9034ede0981749f1e5cd1aef data/farmersdelight/tags/items/sweets.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/forge/tags/items/armors/helmets.json
+fb83ada016737c9d82e01fabd5b51ee7cfd8dcd6 data/forge/tags/items/seeds.json
+fb83ada016737c9d82e01fabd5b51ee7cfd8dcd6 data/forge/tags/items/seeds/melon.json
+72f6b2438c08e213291f423a7e98134a0cefa973 data/forge/tags/items/slimeballs.json
+5450f455fa9a64476aa2ac31c0d9baa9ff213e1f data/tconstruct/tags/items/casts/multi_use.json
+51a05a72aa11d30da4753576deab7851454e152b data/tconstruct/tags/items/casts/red_sand.json
+af0827a3ce18aa31e9d22ad3018e0946fcb1c14c data/tconstruct/tags/items/casts/sand.json
+58033101e82e7ace1afe8c06bb9a9001eb3c25b7 data/tconstruct/tags/items/casts/single_use.json
+aad1ff3366b2086125072e21562a1b9cad54b1d7 data/tconstruct/tags/items/congealed_slime.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/armor/helmets.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/armor/trim.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/bonus_slots.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/durability.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/dyeable.json
+f30d0cdc487c1613520380a305f3fd32c1c6db6c data/tconstruct/tags/items/modifiable/multipart.json
+0e8b3a225f97cc5248c2aa31e88ef15a3384a5c8 data/tconstruct/tags/items/parts.json
+fb83ada016737c9d82e01fabd5b51ee7cfd8dcd6 data/tconstruct/tags/items/seeds.json
+f27385ba442b5bbccdf3638b7cce64be27182e2d data/tconstruct/tags/items/slime_block.json
+5f256eac8e8ccde978d67cd163713a25d99e1df8 data/tinkers_delight_plus/tags/items/casts/multi_use/pot_body.json
+21167e7f8eb270aefd4c7ae81a73263568987584 data/tinkers_delight_plus/tags/items/casts/single_use/pot_body.json
+64751fd7553002e83ba0131a012b9bb404c013bb data/tinkers_delight_plus/tags/items/lightcandy_logs.json

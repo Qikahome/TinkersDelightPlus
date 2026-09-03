@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 400,
+  "experience": 0.2,
+  "group": "tinkers_delight_plus:slime_dirt",
+  "ingredient": {
+    "item": "tinkers_delight_plus:sweet_slime_dirt"
+  },
+  "result": "tinkers_delight_plus:sweet_slime_crystal"
+}

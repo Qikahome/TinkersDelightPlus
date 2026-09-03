@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "qikahome.tinkersdelightplus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "tinkers_delight_plus.refmap.json",
+  "mixins": ["MixinSlimeSaplingBlock", "MixinSlimeGrassBlock", "MixinModFluids", "MixinExtraRootVariantPlacer"],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

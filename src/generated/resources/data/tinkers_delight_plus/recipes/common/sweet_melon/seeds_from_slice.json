@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight_plus:sweet_melon_slice"
+    }
+  ],
+  "result": {
+    "item": "tinkers_delight_plus:sweet_melon_seeds"
+  }
+}

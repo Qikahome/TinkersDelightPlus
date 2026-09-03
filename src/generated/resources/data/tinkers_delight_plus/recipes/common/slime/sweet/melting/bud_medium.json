@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:ore_melting",
+  "ingredient": {
+    "item": "tinkers_delight_plus:medium_sweet_slime_crystal_bud"
+  },
+  "rate": "gem",
+  "result": {
+    "amount": 500,
+    "fluid": "tinkers_delight_plus:sweet_slime"
+  },
+  "temperature": 50,
+  "time": 46
+}

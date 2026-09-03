@@ -1,0 +1,7 @@
+{
+    "render_type": "minecraft:cutout",
+    "parent": "block/cross",
+    "textures": {
+        "cross": "tinkers_delight_plus:block/slime/sapling/sweet"
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 103,
+  "fluid": {
+    "amount": 1000,
+    "tag": "tinkers_delight_plus:sweet_slime"
+  },
+  "result": "tinkers_delight_plus:sweet_congealed_slime"
+}

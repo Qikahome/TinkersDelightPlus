@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_magma_cake"
+    }
+  ],
+  "result": {
+    "item": "tconstruct:magma_cake"
+  }
+}

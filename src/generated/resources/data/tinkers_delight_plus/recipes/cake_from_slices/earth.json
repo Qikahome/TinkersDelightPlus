@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    },
+    {
+      "item": "tinkers_delight:slice_of_earth_cake"
+    }
+  ],
+  "result": {
+    "item": "tconstruct:earth_cake"
+  }
+}

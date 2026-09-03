@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/slab"
+    },
+    "type=double": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/planks"
+    },
+    "type=top": {
+      "model": "tinkers_delight_plus:block/wood/lightcandy/slab_top"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "tinkers_delight_plus:block/wood/lightcandy/planks"
+  }
+}

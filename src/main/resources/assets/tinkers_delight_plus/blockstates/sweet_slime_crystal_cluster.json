@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster"
+    },
+    "facing=west": {
+      "model": "tinkers_delight_plus:block/geode/sweet/cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

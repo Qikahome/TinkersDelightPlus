@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tinkers_delight_plus:sweet_congealed_slime"
+  },
+  "result": {
+    "amount": 1000,
+    "fluid": "tinkers_delight_plus:sweet_slime"
+  },
+  "temperature": 50,
+  "time": 62
+}

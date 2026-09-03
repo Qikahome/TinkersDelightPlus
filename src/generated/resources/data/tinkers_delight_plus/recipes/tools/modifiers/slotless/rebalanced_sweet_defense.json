@@ -1,0 +1,41 @@
+{
+  "type": "tconstruct:swappable_modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "tag": "forge:nuggets/cobalt"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    },
+    {
+      "tag": "forge:nuggets/cobalt"
+    },
+    {
+      "item": "tinkers_delight_plus:sweet_slime_crystal_block"
+    },
+    {
+      "item": "tinkers_delight_plus:sweet_slime_crystal_block"
+    }
+  ],
+  "result": {
+    "name": "tconstruct:rebalanced",
+    "value": "defense"
+  },
+  "tools": {
+    "type": "forge:intersection",
+    "children": [
+      [
+        {
+          "tag": "tconstruct:modifiable/armor"
+        },
+        {
+          "tag": "tconstruct:modifiable/held"
+        }
+      ],
+      {
+        "tag": "tconstruct:modifiable/bonus_slots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+    "render_type": "minecraft:cutout_mipped",
+    "parent": "block/leaves",
+    "textures": {
+        "all": "tinkers_delight_plus:block/wood/lightcandy/leaves"
+    }
+}

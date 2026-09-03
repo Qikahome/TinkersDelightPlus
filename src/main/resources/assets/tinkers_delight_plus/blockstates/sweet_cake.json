@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "bites=0": { "model": "tinkers_delight_plus:block/sweet_cake/full" },
+    "bites=1": { "model": "tinkers_delight_plus:block/sweet_cake/slice1" },
+    "bites=2": { "model": "tinkers_delight_plus:block/sweet_cake/slice2" },
+    "bites=3": { "model": "tinkers_delight_plus:block/sweet_cake/slice3" },
+    "bites=4": { "model": "tinkers_delight_plus:block/sweet_cake/slice4" },
+    "bites=5": { "model": "tinkers_delight_plus:block/sweet_cake/slice5" },
+    "bites=6": { "model": "tinkers_delight_plus:block/sweet_cake/slice6" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "tinkers_delight_plus:block/wood/lightcandy/planks"
+  }
+}
