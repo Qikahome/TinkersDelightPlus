@@ -3,5 +3,7 @@
   "entity": {
     "type": "tinkers_delight_plus:sweet_slime"
   },
+  "looting_bonus": 0.01,
+  "per_level_chance": 0.05,
   "result": "tinkers_delight_plus:sweet_slime_ball"
 }

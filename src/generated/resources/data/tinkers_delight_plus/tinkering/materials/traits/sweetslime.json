@@ -1,0 +1,18 @@
+{
+  "perStat": {
+    "tconstruct:slime": [
+      {
+        "level": 1,
+        "name": "tconstruct:overgrowth"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tinkers_delight_plus:sweet_hearted"
+      }
+    ]
+  }
+}

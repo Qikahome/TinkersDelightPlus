@@ -6,7 +6,7 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import com.cxxxxxlt.tinkers_delight.Register.ModItems;
+import com.cxxxxxlt.tinkers_delight.registry.TDItems;
 import qikahome.tinkersdelightplus.ModRegistry;
 import qikahome.tinkersdelightplus.TinkersDelightPlus;
 import qikahome.tinkersdelightplus.client.particle.SweetSlimeLeavesParticle;
@@ -37,7 +37,7 @@ public class SweetEntityClientEvents {
         // 蜂蜜史莱姆：碎裂的蜂蜜黏液球（隐藏物品，仅作粒子贴图）
         event.registerSpecial(ModRegistry.honeySlimeParticle.get(), new SlimeParticle.Factory(ModRegistry.honeySlimeBall.get()));
         // 棉花糖方块：碎裂的 Tinkers' Delight 棉花糖
-        event.registerSpecial(ModRegistry.cottonCandyParticle.get(), new SlimeParticle.Factory(ModItems.COTTON_CANDY.get()));
+        event.registerSpecial(ModRegistry.cottonCandyParticle.get(), new SlimeParticle.Factory(TDItems.COTTON_CANDY.get()));
         // 甜蜜黏液叶下落花瓣：sweet_slime_leaves 贴图
         event.registerSpriteSet(ModRegistry.sweetSlimeLeavesParticle.get(), sprites ->
                 (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> new SweetSlimeLeavesParticle(level, x, y, z, sprites));

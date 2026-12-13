@@ -1,8 +1,7 @@
-// 1.20.1	2026-09-03T22:37:28.3182327	Loot Tables
+// 1.20.1	2026-12-12T15:19:54.2750756	Loot Tables
 537067b8f6fedc0b8b5f5f4d5c86605f679590dc data/tinkers_delight_plus/loot_tables/blocks/attached_sweet_melon_stem.json
 a384ba3fad881c509a6026936aaf741c3d7e08f6 data/tinkers_delight_plus/loot_tables/blocks/blood_sweet_slime_grass.json
 239039b7af1ff5a8b49c6aebf1a53e762606d141 data/tinkers_delight_plus/loot_tables/blocks/budding_sweet_slime_crystal.json
-835ae1052123aec13dc36bef3728cb7187fb30c4 data/tinkers_delight_plus/loot_tables/blocks/cooking_pot.json
 73c5cdb430234bbea10b1a8a680a403260acebf0 data/tinkers_delight_plus/loot_tables/blocks/earth_sweet_slime_grass.json
 a8537ffde89c440a0b5c9ee57043febffc488cd9 data/tinkers_delight_plus/loot_tables/blocks/ender_sweet_slime_grass.json
 b63d3fa31961bc9dc2f1e953bb4171ca85062906 data/tinkers_delight_plus/loot_tables/blocks/ichor_sweet_slime_grass.json

@@ -1,0 +1,39 @@
+{
+  "color": "FFE95EB0",
+  "fallbacks": [
+    "slime_wood",
+    "wood",
+    "stick",
+    "primitive"
+  ],
+  "generator": {
+    "supported_stats": [
+      "tconstruct:head",
+      "tconstruct:handle",
+      "tconstruct:binding",
+      "tconstruct:repair_kit",
+      "tconstruct:limb",
+      "tconstruct:grip",
+      "tconstruct:shield_core",
+      "tconstruct:wood",
+      "tconstruct:arrow_shaft"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF000000",
+          "063": "FF92193F",
+          "102": "FFA82B5C",
+          "140": "FFBE3C78",
+          "178": "FFD34D94",
+          "216": "FFE95EB0",
+          "234": "FFF366BD",
+          "255": "FFFF70CD"
+        }
+      }
+    },
+    "variant": true
+  }
+}

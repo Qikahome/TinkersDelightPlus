@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import qikahome.tinkersdelightplus.ModRegistry;
@@ -120,18 +121,25 @@ public class TinkersDelightPlusBlockTagProvider extends BlockTagsProvider {
     }
   }
 
-  /** 光之糖果木：原版木质方块 tag + TCon 黏液木 tag */
+  /** 光之糖果木：原版木质方块 tag + TCon 黏液木 tag（对齐 TCon BlockTagProvider.addWoodTags） */
   private void addWood() {
     WoodBlockObject wood = ModRegistry.lightcandy;
-    TagKey<Block> lightcandyLogs = BlockTags.create(new ResourceLocation(MODID, "lightcandy_logs"));
+    // 原木 tag（即 tinkers_delight_plus:lightcandy_logs）：4 种原木/木头
+    TagKey<Block> lightcandyLogs = wood.getLogBlockTag();
     this.tag(lightcandyLogs).add(wood.getLog(), wood.getStrippedLog(), wood.getWood(), wood.getStrippedWood());
+    // 黏液木 tag
     this.tag(TinkerTags.Blocks.SLIMY_LOGS).addTag(lightcandyLogs);
     this.tag(TinkerTags.Blocks.SLIMY_PLANKS).add(wood.get());
+    // 原版木板/原木：由 TCon 黏液木 tag 汇总（同官方，不直接加木板/原木本体）
+    this.tag(BlockTags.PLANKS).addTag(TinkerTags.Blocks.SLIMY_PLANKS);
+    this.tag(BlockTags.LOGS).addTag(TinkerTags.Blocks.SLIMY_LOGS);
 
     this.tag(BlockTags.WOODEN_SLABS).add(wood.getSlab());
     this.tag(BlockTags.WOODEN_STAIRS).add(wood.getStairs());
     this.tag(BlockTags.WOODEN_FENCES).add(wood.getFence());
+    this.tag(Tags.Blocks.FENCES_WOODEN).add(wood.getFence());
     this.tag(BlockTags.FENCE_GATES).add(wood.getFenceGate());
+    this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(wood.getFenceGate());
     this.tag(BlockTags.WOODEN_DOORS).add(wood.getDoor());
     this.tag(BlockTags.WOODEN_TRAPDOORS).add(wood.getTrapdoor());
     this.tag(BlockTags.WOODEN_BUTTONS).add(wood.getButton());

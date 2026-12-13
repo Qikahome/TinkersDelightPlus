@@ -16,12 +16,14 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.CompoundIngredient;
 import net.minecraftforge.common.crafting.IntersectionIngredient;
 import qikahome.tinkersdelightplus.ModRegistry;
+import com.cxxxxxlt.tinkers_delight.registry.TDFluids;
+import com.cxxxxxlt.tinkers_delight.registry.TDItems;
 import slimeknights.mantle.recipe.data.ICommonRecipeHelper;
+import slimeknights.mantle.recipe.helper.ItemOutput;
 import slimeknights.mantle.recipe.ingredient.EntityIngredient;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.registration.GeodeItemObject.BudSize;
 import slimeknights.tconstruct.fluids.TinkerFluids;
-import slimeknights.tconstruct.gadgets.TinkerGadgets;
 import slimeknights.tconstruct.library.data.recipe.IMaterialRecipeHelper;
 import slimeknights.tconstruct.library.data.recipe.IToolRecipeHelper;
 import slimeknights.tconstruct.library.json.predicate.modifier.ModifierPredicate;
@@ -29,20 +31,18 @@ import slimeknights.tconstruct.library.json.predicate.modifier.SlotTypeModifierP
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.recipe.FluidValues;
 import slimeknights.tconstruct.library.recipe.casting.ItemCastingRecipeBuilder;
+import slimeknights.tconstruct.library.recipe.casting.material.MaterialFluidRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.entitymelting.EntityMeltingRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.melting.IMeltingContainer.OreRateType;
 import slimeknights.tconstruct.library.recipe.melting.MeltingRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.SwappableModifierRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.modifiers.severing.SeveringRecipeBuilder;
-import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
 import slimeknights.tconstruct.shared.TinkerMaterials;
 import slimeknights.tconstruct.tools.recipe.EnchantmentConvertingRecipeBuilder;
 import slimeknights.tconstruct.world.TinkerWorld;
-import slimeknights.tconstruct.world.block.FoliageType;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
-import com.cxxxxxlt.tinkers_delight.Register.ModFluids;
 
 import static qikahome.tinkersdelightplus.TinkersDelightPlus.MODID;
 
@@ -115,7 +115,6 @@ public class TinkersDelightPlusRecipeProvider extends RecipeProvider implements 
                 .addInput(ModRegistry.sweetGeode.getBlock())
                 .disallowCrystal()
                 .save(consumer, location("tools/modifiers/slotless/rebalanced_sweet_" + SlotType.UPGRADE.getName()));
-
         // 甜蜜黏液球：4 合成凝固块、9 合成黏液块，以及反向分解（与 TCon 一致）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModRegistry.sweetCongealedSlime.get())
                 .define('#', ModRegistry.sweetSlimeBall.get())
@@ -172,7 +171,7 @@ public class TinkersDelightPlusRecipeProvider extends RecipeProvider implements 
                 .save(consumer, location("smeltery/entity_melting/sweet_slime"));
         EntityMeltingRecipeBuilder.melting(EntityIngredient.of(ModRegistry.honeySlimeEntity.get()), TinkerFluids.honey.result(FluidValues.BOTTLE / 10))
                 .save(consumer, location("smeltery/entity_melting/honey_slime"));
-        EntityMeltingRecipeBuilder.melting(EntityIngredient.of(ModRegistry.cottonCandyCubeEntity.get()), ModFluids.SYRUP.result(FluidValues.BOTTLE / 10))
+        EntityMeltingRecipeBuilder.melting(EntityIngredient.of(ModRegistry.cottonCandyCubeEntity.get()), TDFluids.SYRUP.result(FluidValues.BOTTLE / 10))
                 .save(consumer, location("smeltery/entity_melting/cotton_candy_cube"));
 
         // 肢解：带肢解修饰符的武器击杀时概率掉落（5% 基础 + 1% 每级抢夺，同 TCon 各史莱姆）
@@ -181,7 +180,7 @@ public class TinkersDelightPlusRecipeProvider extends RecipeProvider implements 
         SeveringRecipeBuilder.severing(EntityIngredient.of(ModRegistry.honeySlimeEntity.get()), Items.HONEYCOMB)
                 .save(consumer, location("tools/severing/honeycomb"));
         SeveringRecipeBuilder.severing(EntityIngredient.of(ModRegistry.cottonCandyCubeEntity.get()),
-                        com.cxxxxxlt.tinkers_delight.Register.ModItems.COTTON_CANDY.get())
+                        TDItems.COTTON_CANDY.get())
                 .save(consumer, location("tools/severing/cotton_candy"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModRegistry.sweetCake.get())
@@ -208,21 +207,24 @@ public class TinkersDelightPlusRecipeProvider extends RecipeProvider implements 
                 .unlockedBy("has_slice", has(ModRegistry.sweetMelonSlice.get()))
                 .save(consumer, location("common/sweet_melon/seeds_from_slice"));
 
-        // 锅身：完全照官方镶板(plating)部件 partWithDummy 流程（假部件解锁首件 + 铸造台浇铸 + 官方沙铸模机制）
-        partWithDummy(consumer, ModRegistry.potBody.get(), ModRegistry.potBodyDummy.get(), ModRegistry.potBodyCast, 4,
-                "tools/parts/", "smeltery/casts/");
-
         // 甜心皮（sweetskin）材料获取：皮革材料 + 250mb 甜蜜黏液 → 甜心皮（材料级复合，同 TCon slimeskin）
         materialComposite(consumer, slimeknights.tconstruct.tools.data.material.MaterialIds.leather,
                 MaterialIds.SWEETSKIN, ModRegistry.sweetSlime, FluidValues.SLIMEBALL, "tools/materials/sweetskin/", "sweet");
         // 糖心蕨材料：糖心蕨方块 → 糖心蕨材料（1:1，绑定结/弓弦）
         materialRecipe(consumer, MaterialIds.SWEET_SLIME_FERN, Ingredient.of(ModRegistry.sweetSlimeFern), 1, 1,
                 "tools/materials/sweet_slime_fern");
+        // 甜心木材料：TCon 黏液木（slimewood）变种——木板 1:1、原木 4:1 并返还 1 木板（同 greenheart/skyroot 等）
+        materialRecipe(consumer, MaterialIds.LIGHTCANDY, Ingredient.of(ModRegistry.lightcandy), 1, 1,
+                "tools/materials/slimewood/lightcandy_planks");
+        materialRecipe(consumer, MaterialIds.LIGHTCANDY, Ingredient.of(ModRegistry.lightcandy.getLogItemTag()), 4, 1,
+                ItemOutput.fromItem(ModRegistry.lightcandy), "tools/materials/slimewood/lightcandy_logs");
 
-        // 工匠厨锅：工匠站组装配方
-        ToolBuildingRecipeBuilder.toolBuildingRecipe(ModRegistry.cookingPot.get())
-                .layoutSlot(TinkersDelightPlusStationSlotLayoutProvider.cookingPot.getName())
-                .save(consumer, location("tools/building/cooking_pot"));
+        // 甜蜜黏液材料：250mB 甜蜜黏液 → sweetslime（同 TCon earthslime/skyslime 的 material_fluid），
+        // 有了这条四件套（头颅/肋骨/壳/绑带 + 甜蜜黏液）就能在浇注盆里浇出黏液套
+        MaterialFluidRecipeBuilder.material(MaterialIds.SWEETSLIME)
+                .setFluid(ModRegistry.sweetSlime.getLocalTag(), FluidValues.SLIMEBALL)
+                .setTemperature(350)
+                .save(consumer, location("tools/materials/sweetslime/casting"));
     }
 
     /** 甜蜜黏液浇注：盆浇凝固块、凝固块加浇黏液块、台浇球、玻璃瓶装瓶、泥土制黏液泥土（与 TCon slimeCasting 一致） */
@@ -295,38 +297,10 @@ public class TinkersDelightPlusRecipeProvider extends RecipeProvider implements 
     /** 蛋糕配方 */
     private void cakeRecipes(Consumer<FinishedRecipe> consumer) {
         CuttingBoardRecipeBuilder.cuttingRecipe(
-                Ingredient.of(TinkerGadgets.cake.get(FoliageType.BLOOD)),
-                Ingredient.of(ModTags.Items.KNIVES),
-                ModRegistry.bloodCakeSlice, 7).save(consumer,location("cutting/blood_cake"));
-        CuttingBoardRecipeBuilder.cuttingRecipe(
                 Ingredient.of(ModRegistry.sweetCake),
                 Ingredient.of(ModTags.Items.KNIVES),
                 ModRegistry.sweetCakeSlice, 7).save(consumer,location("cutting/sweet_cake"));
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.cake.get(FoliageType.BLOOD))
-                .requires(ModRegistry.bloodCakeSlice, 7)
-                .unlockedBy("has_slice", has(ModRegistry.bloodCakeSlice))
-                .save(consumer, location("cake_from_slices/blood"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.cake.get(FoliageType.EARTH))
-                .requires(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_EARTH_CAKE.get(), 7)
-                .unlockedBy("has_slice", has(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_EARTH_CAKE.get()))
-                .save(consumer, location("cake_from_slices/earth"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.cake.get(FoliageType.ENDER))
-                .requires(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_ENDER_CAKE.get(), 7)
-                .unlockedBy("has_slice", has(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_ENDER_CAKE.get()))
-                .save(consumer, location("cake_from_slices/ender"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.cake.get(FoliageType.ICHOR))
-                .requires(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_ICHOR_CAKE.get(), 7)
-                .unlockedBy("has_slice", has(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_ICHOR_CAKE.get()))
-                .save(consumer, location("cake_from_slices/ichor"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.cake.get(FoliageType.SKY))
-                .requires(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_SKY_CAKE.get(), 7)
-                .unlockedBy("has_slice", has(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_SKY_CAKE.get()))
-                .save(consumer, location("cake_from_slices/sky"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TinkerGadgets.magmaCake)
-                .requires(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_MAGMA_CAKE.get(), 7)
-                .unlockedBy("has_slice", has(com.cxxxxxlt.tinkers_delight.Register.ModItems.SLICE_OF_MAGMA_CAKE.get()))
-                .save(consumer, location("cake_from_slices/magma"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModRegistry.sweetCake)
                 .requires(ModRegistry.sweetCakeSlice, 7)
                 .unlockedBy("has_slice", has(ModRegistry.sweetCakeSlice))

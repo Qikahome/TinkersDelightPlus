@@ -80,9 +80,6 @@ public class TinkersDelightPlusBlockLootProvider extends BlockLootSubProvider {
 
         this.add(ModRegistry.sweetCake.get(),noDrop());
 
-        // 可放置工匠厨锅无 BlockItem：方块不产生掉落（工具由方块破坏逻辑弹出）
-        this.add(ModRegistry.modifiableCookingPot.get(), noDrop());
-
         // 甜瓜（糖心瓜）：与原版西瓜一致——精准采集掉方块，否则掉 3-7 片 + 时运加成
         this.add(ModRegistry.sweetMelon.get(), (block) -> createSilkTouchDispatchTable(block,
                 this.applyExplosionDecay(block, LootItem.lootTableItem(ModRegistry.sweetMelonSlice.get())

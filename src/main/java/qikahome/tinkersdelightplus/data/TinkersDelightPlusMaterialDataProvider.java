@@ -21,5 +21,7 @@ public class TinkersDelightPlusMaterialDataProvider extends AbstractMaterialData
     addMaterial(MaterialIds.SWEETSKIN, 2, ORDER_BINDING, false);
     // tier 1、绑定类排序、可直接制作（蕨方块即材料物品）
     addMaterial(MaterialIds.SWEET_SLIME_FERN, 1, ORDER_BINDING, true);
+    // tier 2、与 TCon 大地/碧空黏液同排序（ORDER_REPAIR=25）、可直接制作（浇铸甜蜜黏液获得）
+    addMaterial(MaterialIds.SWEETSLIME, 2, ORDER_REPAIR, true);
   }
 }

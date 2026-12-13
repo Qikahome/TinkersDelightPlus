@@ -1,0 +1,27 @@
+{
+  "color": "FFF27FA5",
+  "generator": {
+    "supported_stats": [
+      "tconstruct:slime",
+      "tconstruct:slimesuit",
+      "tconstruct:repair_kit"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF000000",
+          "063": "FF4A1C2C",
+          "102": "FF6E2A43",
+          "127": "FF853453",
+          "140": "FF9A3D60",
+          "178": "FFB85178",
+          "193": "FFC75F89",
+          "216": "FFF27FA5",
+          "255": "FFFFC0D6"
+        }
+      }
+    }
+  }
+}

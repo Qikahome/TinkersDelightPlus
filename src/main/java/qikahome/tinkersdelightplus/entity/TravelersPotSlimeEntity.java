@@ -1,5 +1,6 @@
 package qikahome.tinkersdelightplus.entity;
 
+import com.cxxxxxlt.tinkers_delight.registry.TDItems;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -7,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.level.Level;
-import qikahome.tinkersdelightplus.ModRegistry;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.materials.RandomMaterial;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
@@ -52,7 +52,7 @@ public abstract class TravelersPotSlimeEntity extends ArmoredSlimeEntity {
             ToolDefinition definition;
             ToolStack tool;
             if (this.random.nextFloat() < 0.35f * multiplier) {
-                helmetItem = ModRegistry.cookingPot.get();
+                helmetItem = TDItems.COOKING_POT.get();
                 definition = helmetItem.getToolDefinition();
                 tool = ToolStack.createTool(
                         helmetItem.asItem(), definition,

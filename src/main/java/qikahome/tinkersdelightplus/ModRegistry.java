@@ -5,8 +5,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.Codec;
-
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -17,12 +15,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -40,7 +36,6 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -52,9 +47,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import qikahome.tinkersdelightplus.block.ExtendedSlimeGrassBlock;
 import qikahome.tinkersdelightplus.block.ExtendedSlimeLeavesBlock;
@@ -62,27 +55,22 @@ import qikahome.tinkersdelightplus.block.ExtendedSlimeNyliumBlock;
 import qikahome.tinkersdelightplus.block.ExtendedSlimeSaplingBlock;
 import qikahome.tinkersdelightplus.block.ExtendedSlimeTallGrassBlock;
 import qikahome.tinkersdelightplus.block.ExtendedSlimeTree;
-import qikahome.tinkersdelightplus.block.ModifiableCookingPotBlock;
 import qikahome.tinkersdelightplus.block.ExtendedFoliageType;
 import qikahome.tinkersdelightplus.effect.SweetCureEffect;
 import qikahome.tinkersdelightplus.effect.SweetEffect;
 import qikahome.tinkersdelightplus.entity.CottonCandyCubeEntity;
 import qikahome.tinkersdelightplus.entity.HoneySlimeEntity;
 import qikahome.tinkersdelightplus.entity.SweetSlimeEntity;
-import qikahome.tinkersdelightplus.loot.SlimeCakeSlicingModifier;
 import qikahome.tinkersdelightplus.fluid.SweetSlimeBucketItem;
 import qikahome.tinkersdelightplus.fluid.SweetSlimeFluidType;
-import qikahome.tinkersdelightplus.menu.TinkerCookingPotMenu;
 import qikahome.tinkersdelightplus.worldgen.SweetSlimeTreeFeature;
 import qikahome.tinkersdelightplus.worldgen.islands.IslandPiece;
 import qikahome.tinkersdelightplus.worldgen.islands.IslandStructure;
 import qikahome.tinkersdelightplus.item.InstantenousFoodItem;
 import slimeknights.mantle.item.BlockTooltipItem;
 import slimeknights.mantle.registration.RegistrationHelper;
-import slimeknights.mantle.registration.deferred.BlockEntityTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.EntityTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.FluidDeferredRegister;
-import slimeknights.mantle.registration.deferred.MenuTypeDeferredRegister;
 import slimeknights.mantle.registration.object.EntityObject;
 import slimeknights.mantle.registration.object.EnumObject;
 import slimeknights.mantle.registration.object.FlowingFluidObject;
@@ -92,7 +80,6 @@ import slimeknights.mantle.registration.object.WoodBlockObject.WoodVariant;
 import slimeknights.tconstruct.common.Sounds;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.registration.BlockDeferredRegisterExtension;
-import slimeknights.tconstruct.common.registration.CastItemObject;
 import slimeknights.tconstruct.common.registration.GeodeItemObject;
 import slimeknights.tconstruct.common.registration.GeodeItemObject.BudSize;
 import slimeknights.tconstruct.common.registration.ItemDeferredRegisterExtension;
@@ -101,14 +88,7 @@ import slimeknights.tconstruct.fluids.fluids.SlimeFluid;
 import slimeknights.tconstruct.fluids.item.ContainerFoodItem.FluidContainerFoodItem;
 import slimeknights.tconstruct.gadgets.block.FoodCakeBlock;
 import slimeknights.tconstruct.gadgets.block.FoodCakeBlock.EffectCombination;
-import slimeknights.tconstruct.smeltery.item.DummyMaterialItem;
 import slimeknights.tconstruct.library.recipe.FluidValues;
-import slimeknights.tconstruct.library.tools.definition.ModifiableArmorMaterial;
-import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
-import slimeknights.tconstruct.library.tools.item.armor.MultilayerArmorItem;
-import slimeknights.tconstruct.library.tools.part.ToolPartItem;
-import slimeknights.tconstruct.shared.TinkerFood;
-import slimeknights.tconstruct.tools.stats.PlatingMaterialStats;
 import slimeknights.tconstruct.world.TinkerWorld;
 import slimeknights.tconstruct.world.block.CongealedSlimeBlock;
 import slimeknights.tconstruct.world.block.DirtType;
@@ -122,15 +102,12 @@ import static qikahome.tinkersdelightplus.TinkersDelightPlus.getResource;
 
 public class ModRegistry {
     protected static final Item.Properties ITEM_PROPS = new Item.Properties();
-    protected static final Item.Properties UNSTACKABLE_PROPS = new Item.Properties().stacksTo(1);
     protected static final Function<Block, ? extends BlockItem> TOOLTIP_BLOCK_ITEM = (b) -> new BlockTooltipItem(b, ITEM_PROPS);
     public static final MapColor SWEET_COLOR = MapColor.COLOR_PINK;
     public static final MapColor SWEET_OUT_COLOR = MapColor.COLOR_MAGENTA;
     public static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(MODID);
     public static final ItemDeferredRegisterExtension ITEMS = new ItemDeferredRegisterExtension(MODID);
     public static final EntityTypeDeferredRegister ENTITIES = new EntityTypeDeferredRegister(MODID);
-    public static final BlockEntityTypeDeferredRegister BLOCK_ENTITIES = new BlockEntityTypeDeferredRegister(MODID);
-    public static final MenuTypeDeferredRegister MENU_TYPES = new MenuTypeDeferredRegister(MODID);
 
     // region world
     public static final ItemObject<SlimeDirtBlock> sweetSlimeDirt = BLOCKS.register("sweet_slime_dirt",() -> new SlimeDirtBlock(Block.Properties.of().sound(SoundType.SLIME_BLOCK).mapColor(SWEET_COLOR).strength(1.9f)), TOOLTIP_BLOCK_ITEM);
@@ -277,26 +254,10 @@ public class ModRegistry {
                     (state, other) -> other.getBlock() == Blocks.HONEY_BLOCK || other.is(TinkerTags.Blocks.SLIME_BLOCK)), TOOLTIP_BLOCK_ITEM);
     // endregion
 
-    // region tool
-    public static final ItemObject<ToolPartItem> potBody = ITEMS.register("pot_body", () -> new ToolPartItem(ITEM_PROPS, PlatingMaterialStats.HELMET.getId()));
-    /** 锅身假部件（石质镶板）：部件制造台用石头做出，用于制造金/沙铸模（复用 TCon DummyMaterialItem，同 plating_dummy） */
-    public static final ItemObject<DummyMaterialItem> potBodyDummy = ITEMS.register("pot_body_dummy", () -> new DummyMaterialItem(ITEM_PROPS));
-    public static final ModifiableArmorMaterial COOKING_POT = ModifiableArmorMaterial.create(getResource("cooking_pot"), SoundType.LANTERN.getPlaceSound(), ArmorItem.Type.HELMET);
-    public static final ItemObject<MultilayerArmorItem> cookingPot = ITEMS.register("cooking_pot", () -> new MultilayerArmorItem(COOKING_POT, ArmorItem.Type.HELMET, UNSTACKABLE_PROPS));
-    public static final CastItemObject potBodyCast = ITEMS.registerCast(potBody,ITEM_PROPS);
-    public static final RegistryObject<ModifiableCookingPotBlock> modifiableCookingPot = BLOCKS.registerNoItem("cooking_pot", () -> new ModifiableCookingPotBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.5F).sound(SoundType.LANTERN).noOcclusion()));
-    public static final RegistryObject<BlockEntityType<ModifiableCookingPotBlock.ModifiableCookingPotBlockEntity>> modifiableCookingPotEntity = BLOCK_ENTITIES.register("cooking_pot", ModifiableCookingPotBlock.ModifiableCookingPotBlockEntity::new, modifiableCookingPot::get);
-    public static final RegistryObject<MenuType<TinkerCookingPotMenu>> tinkerCookingPotMenu = MENU_TYPES.register("cooking_pot", TinkerCookingPotMenu::new);
-    // endregion
-
     // region food
-    /** 全局战利品修饰符序列化器：用刀破坏 TCon 黏液蛋糕 → 掉 TinkersDelight 蛋糕片 */
-    public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
-    public static final RegistryObject<Codec<? extends IGlobalLootModifier>> SLIME_CAKE_SLICING = LOOT_MODIFIERS.register("slime_cake_slicing", () -> SlimeCakeSlicingModifier.CODEC);
     public static final ItemObject<Item> lightCandy = ITEMS.register("light_candy", new Item.Properties().food(new FoodProperties.Builder().fast().nutrition(4).saturationMod(0.4f).build()));
     public static final FoodProperties SWEET_CAKE = new FoodProperties.Builder().nutrition(8).saturationMod(0.5f).alwaysEat().effect(() -> new MobEffectInstance(sweetEffect.get(), 60 * 20, 0), 1.0f).build();
     public static final ItemObject<ConsumableItem> sweetCakeSlice = ITEMS.register("slice_of_sweet_cake", () -> new ConsumableItem(new Item.Properties().food(SWEET_CAKE)));
-    public static final ItemObject<ConsumableItem> bloodCakeSlice = ITEMS.register("slice_of_blood_cake", () -> new ConsumableItem(new Item.Properties().food(TinkerFood.BLOOD_CAKE)));
     public static final ItemObject<FoodCakeBlock> sweetCake = BLOCKS.register("sweet_cake",()->new FoodCakeBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL).forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY),SWEET_CAKE,EffectCombination.ADD),TOOLTIP_BLOCK_ITEM );
     // endregion
     // region 甜瓜（糖心瓜）
@@ -372,7 +333,6 @@ public class ModRegistry {
                 output.accept(sweetSlimeLeaves);
                 output.accept(lightCandy);
                 output.accept(sweetCake);
-                output.accept(bloodCakeSlice);
                 output.accept(sweetCakeSlice);
                 
                 output.accept(sweetGeode);
@@ -394,10 +354,6 @@ public class ModRegistry {
                 output.accept(sweetSlimeEntity.asItem());
                 output.accept(honeySlimeEntity.asItem());
                 output.accept(cottonCandyCubeEntity.asItem());
-                potBodyCast.values().forEach(output::accept);
-                potBody.get().addVariants(output::accept,"");
-                ToolBuildHandler.addVariants(output::accept, cookingPot.get(), "");
-                
             })
             .build());
 }

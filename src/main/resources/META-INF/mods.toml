@@ -83,8 +83,8 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="tinkers_delight"
     mandatory=true
-    versionRange="*"
-    ordering="BEFORE"
+    versionRange="[2.1.0,)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
@@ -97,7 +97,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="qikas_tconlib"
     mandatory=true
-    versionRange="[1.0,2.0)"
+    versionRange="[1.1,2.0)"
     ordering="NONE"
     side="BOTH"
 

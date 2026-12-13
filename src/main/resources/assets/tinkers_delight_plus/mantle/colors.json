@@ -1,6 +1,11 @@
 {
   "modifier.tinkers_delight_plus": {
-    "cooking_pot": "#A9A9A9",
     "sweet_hearted": "#F27FA5"
+  },
+
+  "material.tinkers_delight_plus": {
+    "sweetskin": "#F27FA5",
+    "sweet_slime_fern": "#F27FA5",
+    "sweetslime": "#F27FA5"
   }
 }

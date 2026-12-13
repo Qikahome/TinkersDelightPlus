@@ -4,8 +4,9 @@
   "package": "qikahome.tinkersdelightplus.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "tinkers_delight_plus.refmap.json",
-  "mixins": ["MixinSlimeSaplingBlock", "MixinSlimeGrassBlock", "MixinModFluids", "MixinExtraRootVariantPlacer"],
-  "client": [],
+  "mixins": ["MixinSlimeSaplingBlock", "MixinSlimeGrassBlock", "MixinExtraRootVariantPlacer",
+    "MixinBlockEntityLegacyId"],
+  "client": ["MixinItemStackHelper"],
   "server": [],
   "injectors": {
     "defaultRequire": 1

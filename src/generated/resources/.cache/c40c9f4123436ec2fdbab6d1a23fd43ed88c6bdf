@@ -1,5 +1,7 @@
-// 1.20.1	2026-09-04T03:32:09.9333278	Tags for minecraft:block mod id tinkers_delight_plus
+// 1.20.1	2026-12-13T13:18:57.5116242	Tags for minecraft:block mod id tinkers_delight_plus
 2874a5b297296973c46fcef382615fb78862b72c data/farmersdelight/tags/blocks/mineable/knife.json
+1962cb46f62d1c9af3865f7c00753c407c06b19e data/forge/tags/blocks/fences/wooden.json
+b163ac30e9e30b9d7ce9846a5f452096c2b0108a data/forge/tags/blocks/fence_gates/wooden.json
 ea3dcbc1bc881c382c192fe15030a8d81404f295 data/forge/tags/blocks/mineable/sword.json
 e63f6d2c0612ccdb1320c11940d4d32b06509d9f data/minecraft/tags/blocks/bee_growables.json
 fd4118d1413ed0cf436283f47d004865eb299b4e data/minecraft/tags/blocks/ceiling_hanging_signs.json
@@ -8,11 +10,13 @@ e63f6d2c0612ccdb1320c11940d4d32b06509d9f data/minecraft/tags/blocks/crops.json
 b163ac30e9e30b9d7ce9846a5f452096c2b0108a data/minecraft/tags/blocks/fence_gates.json
 a4f6d1135b906fba003a489d4c0b98f29cc38353 data/minecraft/tags/blocks/flowers.json
 59fd50909f4f7ee8083a266e03b0f16a09457a89 data/minecraft/tags/blocks/flower_pots.json
+c459040b4c7a9e0c82738b34d092b403a8511f5d data/minecraft/tags/blocks/logs.json
 e63f6d2c0612ccdb1320c11940d4d32b06509d9f data/minecraft/tags/blocks/maintains_farmland.json
 ea3dcbc1bc881c382c192fe15030a8d81404f295 data/minecraft/tags/blocks/mineable/axe.json
-885f12afcb4b9d93df891f36418d7d549228d965 data/minecraft/tags/blocks/mineable/shovel.json
+4676319deac9b62416ee09b108634e5a2be26bc2 data/minecraft/tags/blocks/mineable/shovel.json
 17a82b8dca13b0bb61743969bd76d1d499ab85cd data/minecraft/tags/blocks/needs_diamond_tool.json
-001a2b0a91e74185a3c7528892605e912e78ba4a data/minecraft/tags/blocks/needs_stone_tool.json
+2a41e1db281753eff4a67696e91427ba53d5dc4b data/minecraft/tags/blocks/needs_stone_tool.json
+e07d2f9ec5e8ccebe113f1277829da87547d0c5f data/minecraft/tags/blocks/planks.json
 ae11ba3891f5d2854be1ade554f939928b514069 data/minecraft/tags/blocks/replaceable.json
 04d7ad4c0ffc32b4032c6544d4fb44d0facecbb1 data/minecraft/tags/blocks/standing_signs.json
 d996a273e39bcdc845c88c8bdad6036fd07f014e data/minecraft/tags/blocks/sword_efficient.json
@@ -51,5 +55,5 @@ ce2decd25e0b52c30f1e93932e5830d4f4263b4b data/tconstruct/tags/blocks/slimy_soil/
 69576bc3bff03ad4a4615da49a85099b409be558 data/tconstruct/tags/blocks/slimy_soil/sky.json
 d09f7200aa3a5f53943bc710ec4b51ad8cc809fd data/tconstruct/tags/blocks/slimy_soil/vanilla.json
 64751fd7553002e83ba0131a012b9bb404c013bb data/tinkers_delight_plus/tags/blocks/lightcandy_logs.json
-b969197573509113ea53712754034639013df072 data/tinkers_delight_plus/tags/blocks/slimy_grass/sweet.json
-3b31110c1d0f3bd1b55a928c887fa3cd3b3cf05d data/tinkers_delight_plus/tags/blocks/slimy_soil/sweet.json
+a6920077d0854633b3c7d02e5753087dee6031a4 data/tinkers_delight_plus/tags/blocks/slimy_grass/sweet.json
+c8cfd806588c1eca5b5c89dae5725eafb74d9ebf data/tinkers_delight_plus/tags/blocks/slimy_soil/sweet.json

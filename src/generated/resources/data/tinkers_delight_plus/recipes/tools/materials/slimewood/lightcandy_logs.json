@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "tinkers_delight_plus:lightcandy_logs"
+  },
+  "leftover": "tinkers_delight_plus:lightcandy_planks",
+  "material": "tconstruct:slimewood#lightcandy",
+  "needed": 1,
+  "value": 4
+}

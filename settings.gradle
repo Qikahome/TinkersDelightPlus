@@ -11,3 +11,8 @@ pluginManagement {
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
 }
+
+// 默认走离线模式：本机访问 maven.minecraftforge.net / plugin portal 不稳定（常卡在项目插件解析），
+// 依赖都已缓存在本地。需要联网更新依赖时，把这一行注释掉再构建（`--refresh-dependencies` 不会解除离线）。
+// 注意：settings 自己的 plugins {} 早于这句执行，所以对 settings 级插件无效，只影响项目级（build.gradle 的）插件解析。
+gradle.startParameter.offline = true

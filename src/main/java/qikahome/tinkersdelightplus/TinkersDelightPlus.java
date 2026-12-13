@@ -1,10 +1,8 @@
 package qikahome.tinkersdelightplus;
 
-import com.cxxxxxlt.tinkers_delight.Register.ModItems;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -21,33 +19,27 @@ import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
-import qikahome.tinkersdelightplus.data.TinkersDelightPlusArmorModelProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusBlockTagProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusEntityTypeTagProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusFluidTagProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusItemTagProvider;
-import qikahome.tinkersdelightplus.data.TinkersDelightPlusLootModifierProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusLootTableProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusMaterialDataProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusMaterialRenderInfoProvider;
+import qikahome.tinkersdelightplus.data.TinkersDelightPlusMaterialSpriteProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusMaterialStatsDataProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusMaterialTraitsDataProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusModifierProvider;
-import qikahome.tinkersdelightplus.data.TinkersDelightPlusPartSpriteProvider;
 import qikahome.tinkersdelightplus.data.TinkersDelightPlusRecipeProvider;
-import qikahome.tinkersdelightplus.data.TinkersDelightPlusStationSlotLayoutProvider;
-import qikahome.tinkersdelightplus.data.TinkersDelightPlusToolDefinitionDataProvider;
-import qikahome.tinkersdelightplus.modifier.CookingPotModifierModule;
 import slimeknights.tconstruct.library.client.data.material.MaterialPartTextureGenerator;
-import slimeknights.tconstruct.library.modifiers.modules.ModifierModule;
-import slimeknights.tconstruct.shared.TinkerFood;
-import slimeknights.tconstruct.tools.data.sprite.TinkerMaterialSpriteProvider;
+import slimeknights.tconstruct.tools.data.sprite.TinkerPartSpriteProvider;
 import slimeknights.tconstruct.world.entity.SlimePlacementPredicate;
 
 import java.util.concurrent.CompletableFuture;
@@ -63,24 +55,23 @@ public class TinkersDelightPlus {
     public TinkersDelightPlus() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        // 配置文件（目前只有 JEI 的工具校验开关）
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TDPConfig.SPEC);
+
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
         ModRegistry.BLOCKS.register(modEventBus);
         ModRegistry.ITEMS.register(modEventBus);
         ModRegistry.FLUIDS.register(modEventBus);
-        ModRegistry.BLOCK_ENTITIES.register(modEventBus);
         ModRegistry.FEATURES.register(modEventBus);
         ModRegistry.ENTITIES.register(modEventBus);
         ModRegistry.MOB_EFFECTS.register(modEventBus);
         ModRegistry.PARTICLE_TYPES.register(modEventBus);
         ModRegistry.CREATIVE_TABS.register(modEventBus);
-        ModRegistry.MENU_TYPES.register(modEventBus);
-        ModRegistry.LOOT_MODIFIERS.register(modEventBus);
         ModRegistry.STRUCTURE_TYPE.register(modEventBus);
         ModRegistry.STRUCTURE_PIECE.register(modEventBus);
         modEventBus.addListener(this::gatherData);
         modEventBus.addListener(this::entityAttributes);
-        modEventBus.addListener(this::registerSerializers);
         modEventBus.addListener(this::registerSpawnPlacement);
         modEventBus.addListener(this::commonSetup);
         LOGGER.info("{} loading", MODID);
@@ -89,11 +80,6 @@ public class TinkersDelightPlus {
     private void commonSetup(final FMLCommonSetupEvent event) {
         LOGGER.info("Start TconLib common setup.");
         event.enqueueWork(() -> {
-            ModItems.SLICE_OF_EARTH_CAKE.get().foodProperties = TinkerFood.EARTH_CAKE;
-            ModItems.SLICE_OF_ENDER_CAKE.get().foodProperties = TinkerFood.ENDER_CAKE;
-            ModItems.SLICE_OF_ICHOR_CAKE.get().foodProperties = TinkerFood.ICHOR_CAKE;
-            ModItems.SLICE_OF_MAGMA_CAKE.get().foodProperties = TinkerFood.MAGMA_CAKE;
-            ModItems.SLICE_OF_SKY_CAKE.get().foodProperties = TinkerFood.SKY_CAKE;
             // 糖心瓜堆肥：与原版一致——瓜片 50%、种子 30%
             ComposterBlock.COMPOSTABLES.put(ModRegistry.sweetMelonSlice.get(), 0.5F);
             ComposterBlock.COMPOSTABLES.put(ModRegistry.sweetMelonSeeds.get(), 0.3F);
@@ -112,12 +98,8 @@ public class TinkersDelightPlus {
         generator.addProvider(event.includeServer(), blockTags);
         generator.addProvider(event.includeServer(), new TinkersDelightPlusItemTagProvider(output, lookupProvider,
                 blockTags.contentsGetter(), existingFileHelper));
-        generator.addProvider(event.includeServer(), new TinkersDelightPlusToolDefinitionDataProvider(output));
         generator.addProvider(event.includeServer(), new TinkersDelightPlusModifierProvider(output));
-        generator.addProvider(event.includeServer(), new TinkersDelightPlusStationSlotLayoutProvider(output));
-        generator.addProvider(event.includeClient(), new TinkersDelightPlusArmorModelProvider(output));
         generator.addProvider(event.includeServer(), new TinkersDelightPlusRecipeProvider(output));
-        generator.addProvider(event.includeServer(), new TinkersDelightPlusLootModifierProvider(output, existingFileHelper));
         generator.addProvider(event.includeServer(), new TinkersDelightPlusFluidTagProvider(output, lookupProvider,
                 existingFileHelper));
         generator.addProvider(event.includeServer(), new TinkersDelightPlusEntityTypeTagProvider(output, lookupProvider,
@@ -127,11 +109,12 @@ public class TinkersDelightPlus {
         generator.addProvider(event.includeServer(), materials);
         generator.addProvider(event.includeServer(), new TinkersDelightPlusMaterialStatsDataProvider(output, materials));
         generator.addProvider(event.includeServer(), new TinkersDelightPlusMaterialTraitsDataProvider(output, materials));
-        generator.addProvider(event.includeClient(), new TinkersDelightPlusMaterialRenderInfoProvider(output));
-        // 部件纹理生成：pot_body 锅身 3 张灰度模板 × TCon 材料 → 预染色纹理（参考 TinkersGolem 用法）
+        generator.addProvider(event.includeClient(), new TinkersDelightPlusMaterialRenderInfoProvider(output,
+                new TinkersDelightPlusMaterialSpriteProvider(), existingFileHelper));
+        // TCon 部件模板 × 本模组材料（甜心木黏液木变种）→ 该变种的工具部件染色纹理
         generator.addProvider(event.includeClient(), new MaterialPartTextureGenerator(
-                output, existingFileHelper, new TinkersDelightPlusPartSpriteProvider(),
-                new TinkerMaterialSpriteProvider()));
+                output, existingFileHelper, new TinkerPartSpriteProvider(),
+                new TinkersDelightPlusMaterialSpriteProvider()));
     }
 
     /** Registers entity attributes, mirrors TConstruct */
@@ -153,17 +136,7 @@ public class TinkersDelightPlus {
         event.register(ModRegistry.cottonCandyCubeEntity.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 new SlimePlacementPredicate<>(BlockTags.create(getResource("cotton_candy_spawn"))), Operation.OR);
     }
-
-    /**
-     * 注册模块序列化器：数据包 JSON 里可用 tinkers_delight_plus:cooking_pot 模块名（参考 tconlib 的
-     * registerSerializers）
-     */
-    private void registerSerializers(RegisterEvent event) {
-        if (event.getRegistryKey() == Registries.RECIPE_SERIALIZER) {
-            ModifierModule.LOADER.register(getResource("cooking_pot"), CookingPotModifierModule.LOADER);
-        }
-    }
-
+    
     public static final ResourceLocation getResource(String path) {
         return new ResourceLocation(MODID, path);
     }

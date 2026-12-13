@@ -28,7 +28,7 @@ import slimeknights.tconstruct.world.entity.ArmoredSlimeEntity;
 
 import javax.annotation.Nullable;
 
-import com.cxxxxxlt.tinkers_delight.Register.ModItems;
+import com.cxxxxxlt.tinkers_delight.registry.TDItems;
 
 import java.util.Map.Entry;
 import java.util.stream.Stream;
@@ -53,7 +53,7 @@ public class TinkersDelightPlusEntityLootProvider extends EntityLootSubProvider 
         // 蜂蜜史莱姆：普通掉蜜脾，金属变种（pig iron）掉生铁碎片
         this.add(ModRegistry.honeySlimeEntity.get(), dropSlimeDrops(Items.HONEYCOMB, ModRegistry.pigIronShard.get()));
         // 棉花糖方块：掉光之糖果，无金属变种（对应粘土怪掉黏土）
-        this.add(ModRegistry.cottonCandyCubeEntity.get(), dropSlimeDrops(ModItems.COTTON_CANDY.get(), null));
+        this.add(ModRegistry.cottonCandyCubeEntity.get(), dropSlimeDrops(TDItems.COTTON_CANDY.get(), null));
     }
 
     /** Drops an item using the same chances as slimeballs */

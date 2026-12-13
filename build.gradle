@@ -199,25 +199,22 @@ dependencies {
     }
 
     // 匠魂和地幔依赖
-    implementation fg.deobf("slimeknights.tconstruct:TConstruct:1.20.1-3.11.2.166")
-    implementation fg.deobf("slimeknights.mantle:Mantle:1.20.1-1.11.104")
-    implementation fg.deobf("blank:Tinkers-Delight-1.20.1FORGE:2.0.3")
+    implementation fg.deobf("slimeknights.tconstruct:TConstruct:1.20.1-3.12.1.231")
+    implementation fg.deobf("slimeknights.mantle:Mantle:1.20.1-1.11.117")
+    implementation fg.deobf("blank:Tinkers-Delight-1.20.1FORGE:2.1.0")
     implementation fg.deobf("blank:f:d")
-    // TinkersDelightFix - 修复 Tinkers-Delight 与新版 FarmersDelight 的兼容性（运行时，jarjar 内嵌随发布携带）
-    implementation jarJar(fg.deobf("blank:tinkers_delight_fix:0.0.0")) {
-        jarJar.ranged(it, "[0.0,1.0)")
-    }
 
     // etstlib - 本地库（lib/etstlib-3.0.0-beta.20.jar）
     implementation fg.deobf("blank:etstlib:3.0.0-beta.20")
 
     // QikasTconLib - Qikahome 匠魂扩展库（jarjar 内嵌）
-    // lib/qikas_tconlib-1.0.2b.jar 实际为 QikasTconLib 的 -all 自包含产物（连带 AutoSizedGUI 递归加载）
-    implementation jarJar(fg.deobf("blank:qikas_tconlib:1.0.2b")) {
-        jarJar.ranged(it, "[1.0,2.0)")
+    // lib/qikas_tconlib-1.1.2.jar 实际为 QikasTconLib 的 -all 自包含产物（连带 AutoSizedGUI 递归加载）
+    implementation jarJar(fg.deobf("blank:qikas_tconlib:1.1.2")) {
+        jarJar.ranged(it, "[1.1,2.0)")
     }
 
     // JEI / Jade / CyclopsCore - 可选运行时依赖（参考 JsonMore）
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
     runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
     runtimeOnly fg.deobf("curse.maven:jade-324717:6855440")
     runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:7637992")
