@@ -204,9 +204,6 @@ dependencies {
     implementation fg.deobf("blank:Tinkers-Delight-1.20.1FORGE:2.1.0")
     implementation fg.deobf("blank:f:d")
 
-    // etstlib - 本地库（lib/etstlib-3.0.0-beta.20.jar）
-    implementation fg.deobf("blank:etstlib:3.0.0-beta.20")
-
     // QikasTconLib - Qikahome 匠魂扩展库（jarjar 内嵌）
     // lib/qikas_tconlib-1.1.2.jar 实际为 QikasTconLib 的 -all 自包含产物（连带 AutoSizedGUI 递归加载）
     implementation jarJar(fg.deobf("blank:qikas_tconlib:1.1.2")) {
